@@ -14,6 +14,16 @@ git push --tags
 
 You should get an email confirming the build within a minute. If you do not, you can look at the lambda function's logs with the link below, or reach out to Michael.
 
+### Updating lambda code
+
+You can use the `make update` task built into the repo, but you will need to set two environmental variables while running them.
+
+```bash
+export s3_bucket=gems.newsdev.net
+export lambda_function_name=github-events
+make update
+```
+
 ### Lay of the land
 
 * [GitHub Webhook](https://github.com/organizations/newsdev/settings/hooks/6386375). This webhook should fire on every **create** action for a branch or tag on every `newsdev` repository. This means you do not have to set up a webhook for every gem individually. Note: you must be an owner of the `newsdev` organization to view this webhook. This webhook hits a public AWS API Gateway endpoint that routes traffic to the lambda function.
